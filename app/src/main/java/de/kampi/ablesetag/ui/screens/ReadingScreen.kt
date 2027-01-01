@@ -92,7 +92,7 @@ fun ReadingScreen(
     past: Boolean = false,
 ) {
     var text by remember(photo) { mutableStateOf(stored?.let { editValue(it.value, meter.decimals) }.orEmpty()) }
-    var time by remember(photo) { mutableLongStateOf(stored?.time ?: photo?.time ?: if (past) millisAt(LocalDate.now(), LocalTime.NOON) else System.currentTimeMillis()) }
+    var time by remember(photo) { mutableLongStateOf(stored?.time ?: photo?.time ?: if (past) notLater(millisAt(LocalDate.now(), LocalTime.NOON)) else System.currentTimeMillis()) }
     var note by remember { mutableStateOf(stored?.note.orEmpty()) }
     var recognized by remember(photo) { mutableStateOf<Recognition?>(null) }
     var askDelete by remember { mutableStateOf(false) }
@@ -176,7 +176,7 @@ fun ReadingScreen(
         if (photo != null) OutlinedButton(onClick = onRetake, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.reading_retake)) }
     }
 
-    if (pickDate) DatePickerDialogFor(dateOf(time), { pickDate = false }) { pickDate = false; time = millisAt(it, timeOf(time)) }
+    if (pickDate) DatePickerDialogFor(dateOf(time), { pickDate = false }) { pickDate = false; time = notLater(millisAt(it, timeOf(time)), it) }
     if (pickTime) TimePickerDialog(timeOf(time), { pickTime = false }) { pickTime = false; time = millisAt(dateOf(time), it) }
     if (askDelete && stored != null) {
         ConfirmDialog(
@@ -185,6 +185,10 @@ fun ReadingScreen(
         ) { askDelete = false; onDelete(stored) }
     }
 }
+
+/** A time of day that is still to come today becomes the current time. Other days stay as they are. */
+private fun notLater(time: Long, date: LocalDate = LocalDate.now()): Long =
+    if (date == LocalDate.now()) minOf(time, System.currentTimeMillis()) else time
 
 @Composable
 private fun StoredPhoto(r: Reading) {
