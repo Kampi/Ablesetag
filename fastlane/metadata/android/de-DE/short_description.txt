@@ -1,0 +1,1 @@
+Zähler per Foto ablesen, protokollieren und mit der eigenen Cloud abgleichen

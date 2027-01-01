@@ -1,0 +1,11 @@
+Ablesetag reminds you to read your meters, recognizes the reading in the photo and shows your consumption.
+
+* Recognition runs completely on the phone, without Google services
+* Electricity, feed-in, gas and water
+* Weekly or monthly reminder
+* Consumption per day, month and year, comparison with last year, CSV export
+* Past readings can be added
+* Sync with your own WebDAV server, also with several devices
+* Works with Home Assistant, including a comparison with a sensor on the meter
+
+No ads, no tracking, no account.

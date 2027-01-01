@@ -1,0 +1,30 @@
+# Build recipe for fdroiddata (https://gitlab.com/fdroid/fdroiddata).
+# Copy it to metadata/de.kampi.ablesetag.yml in a fork of fdroiddata and open a merge request.
+# Texts, icon, feature graphic, screenshots and changelogs come from fastlane/metadata/android.
+Categories:
+  - Science & Education
+License: GPL-3.0-or-later
+AuthorName: Daniel Kampert
+WebSite: https://github.com/Kampi/Ablesetag
+SourceCode: https://github.com/Kampi/Ablesetag
+IssueTracker: https://github.com/Kampi/Ablesetag/issues
+Changelog: https://github.com/Kampi/Ablesetag/blob/HEAD/CHANGELOG.md
+Donate: https://github.com/sponsors/Kampi
+
+AutoName: Ablesetag
+
+RepoType: git
+Repo: https://github.com/Kampi/Ablesetag.git
+
+Builds:
+  - versionName: 0.1.0
+    versionCode: 100
+    commit: 0.1.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.1.0
+CurrentVersionCode: 100

@@ -1,0 +1,11 @@
+Ablesetag erinnert dich ans Ablesen, erkennt den Zählerstand auf dem Foto und zeigt deinen Verbrauch.
+
+* Erkennung komplett auf dem Handy, ohne Google-Dienste
+* Strom, Einspeisung, Gas und Wasser
+* Wöchentliche oder monatliche Erinnerung
+* Verbrauch pro Tag, Monat und Jahr, Vergleich mit dem Vorjahr, CSV-Export
+* Frühere Ablesungen lassen sich nachtragen
+* Abgleich mit dem eigenen WebDAV-Server, auch mit mehreren Geräten
+* Anbindung an Home Assistant, inklusive Vergleich mit einem Sensor am Zähler
+
+Ohne Werbung, ohne Tracking, ohne Konto.
